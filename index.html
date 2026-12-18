@@ -1,7 +1,6 @@
 
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -24,191 +23,196 @@
 
 <main>
 
-    <section class="portada">
-        <h2>Justicia y sociedad</h2>
-        <p>
-            Conoce una carrera que defiende los derechos humanos,
-            promueve la igualdad y lucha contra la discriminación.
-            Aprende cómo contribuir a una sociedad más justa,
-            donde todas las personas tengan las mismas oportunidades
-            y sean tratadas con respeto.
-        </p>
+<section class="portada">
+    <h2>Justicia y sociedad</h2>
+    <p>
+        Conoce una carrera que defiende los derechos humanos,
+        promueve la igualdad y lucha contra la discriminación.
+        Aprende cómo contribuir a una sociedad más justa,
+        donde todas las personas tengan las mismas oportunidades
+        y sean tratadas con respeto.
+    </p>
 
-        <img src="assets/justicia.jpg"
-             alt="Imagen relacionada con la justicia">
+    <img src="assets/justicia.jpg"
+         alt="Imagen relacionada con la justicia">
 
-        <a class="boton" href="#que-es">Explorar carrera</a>
-    </section>
+    <a class="boton" href="#que-es">Explorar carrera</a>
+</section>
 
-    <section id="que-es" class="contenido">
-        <h2>¿Qué es el derecho?</h2>
-        <p>
-            El derecho es el conjunto de normas, principios y reglas
-            de carácter obligatorio que regulan la conducta de las
-            personas en la sociedad, con el fin de garantizar la
-            convivencia pacífica, la justicia, el orden y la
-            resolución de conflictos.
-        </p>
-    </section>
+<section id="que-es" class="contenido">
+    <h2>¿Qué es el derecho?</h2>
+    <p>
+        El derecho es el conjunto de normas, principios y reglas
+        de carácter obligatorio que regulan la conducta de las
+        personas en la sociedad, con el fin de garantizar la
+        convivencia pacífica, la justicia, el orden y la
+        resolución de conflictos.
+    </p>
+</section>
 
-    <section id="areas" class="contenido">
-        <h2>Áreas de trabajo</h2>
+<section id="areas" class="contenido">
+    <h2>Áreas de trabajo</h2>
 
-        <div class="tarjetas">
-            <div class="tarjeta">
-                <h3>Penal</h3>
-                <p>Delitos y justicia.</p>
-            </div>
-
-            <div class="tarjeta">
-                <h3>Civil</h3>
-                <p>Familia y contratos.</p>
-            </div>
-
-            <div class="tarjeta">
-                <h3>Laboral</h3>
-                <p>Derechos de trabajadores.</p>
-            </div>
-        </div>
-    </section>
-
-    <section id="impacto" class="impacto">
-        <h2>Impacto social</h2>
-        <p>
-            El impacto social del derecho se resume en garantizar
-            el orden y la paz mediante reglas claras, proteger los
-            derechos fundamentales y la seguridad de las personas,
-            y actuar como motor de cambio para impulsar una sociedad
-            más justa e igualitaria.
-        </p>
-    </section>
-
-    <section id="orientador" class="contenido orientador">
-        <h2>Orientador de áreas del Derecho</h2>
-
-        <p>
-            ¿Te gustaría conocer qué área del Derecho se relaciona
-            con una situación cotidiana? Selecciona una opción
-            y descubre más.
-        </p>
-
-        <div class="opciones-casos">
-            <button type="button" class="caso-opcion"
-                    data-area="laboral">
-                Tengo un problema en mi trabajo
-            </button>
-
-            <button type="button" class="caso-opcion"
-                    data-area="civil">
-                Tengo un problema familiar
-            </button>
-
-            <button type="button" class="caso-opcion"
-                    data-area="penal">
-                Quiero conocer sobre los delitos
-            </button>
+    <div class="tarjetas">
+        <div class="tarjeta">
+            <h3>Penal</h3>
+            <p>Delitos y justicia.</p>
         </div>
 
-        <div id="resultado-caso" class="resultado-caso"
-             aria-live="polite">
-            <h3>Tu resultado aparecerá aquí</h3>
-            <p>Selecciona una situación para comenzar.</p>
+        <div class="tarjeta">
+            <h3>Civil</h3>
+            <p>Familia y contratos.</p>
         </div>
 
-        <p class="aviso">
-            Esta herramienta tiene fines educativos y ofrece
-            información general, no asesoría jurídica.
-        </p>
-    </section>
-
-    <!-- AUTENTICACIÓN Y DATOS -->
-
-    <section id="cuenta" class="contenido">
-        <h2>Mi cuenta</h2>
-
-        <p>
-            Regístrate o inicia sesión para guardar tus áreas
-            favoritas del Derecho.
-        </p>
-
-        <div id="formulario-cuenta">
-
-            <h3>Crear una cuenta</h3>
-
-            <form id="registro-form">
-                <input type="email" id="registro-email"
-                       placeholder="Correo electrónico" required>
-
-                <input type="password" id="registro-password"
-                       placeholder="Contraseña (mínimo 6 caracteres)"
-                       minlength="6" required>
-
-                <button type="submit">Registrarme</button>
-            </form>
-
-            <h3>Iniciar sesión</h3>
-
-            <form id="login-form">
-                <input type="email" id="login-email"
-                       placeholder="Correo electrónico" required>
-
-                <input type="password" id="login-password"
-                       placeholder="Contraseña" required>
-
-                <button type="submit">Iniciar sesión</button>
-            </form>
-
+        <div class="tarjeta">
+            <h3>Laboral</h3>
+            <p>Derechos de trabajadores.</p>
         </div>
+    </div>
+</section>
 
-        <div id="panel-usuario" hidden>
-            <h3>¡Bienvenido!</h3>
-            <p id="usuario-email"></p>
+<section id="impacto" class="impacto">
+    <h2>Impacto social</h2>
+    <p>
+        El impacto social del derecho se resume en garantizar
+        el orden y la paz mediante reglas claras, proteger los
+        derechos fundamentales y la seguridad de las personas,
+        y actuar como motor de cambio para impulsar una sociedad
+        más justa e igualitaria.
+    </p>
+</section>
 
-            <h3>Guardar mi área favorita</h3>
+<section id="orientador" class="contenido orientador">
+    <h2>Orientador de áreas del Derecho</h2>
+    <p>
+        ¿Te gustaría conocer qué área del Derecho se relaciona
+        con una situación cotidiana? Selecciona una opción
+        y descubre más.
+    </p>
 
-            <form id="favorito-form">
-                <select id="area-favorita" required>
-                    <option value="">Selecciona un área</option>
-                    <option value="Penal">Penal</option>
-                    <option value="Civil">Civil</option>
-                    <option value="Laboral">Laboral</option>
-                </select>
+    <div class="opciones-casos">
+        <button type="button" class="caso-opcion"
+                data-area="laboral">
+            Tengo un problema en mi trabajo
+        </button>
 
-                <button type="submit">Guardar favorito</button>
-            </form>
+        <button type="button" class="caso-opcion"
+                data-area="civil">
+            Tengo un problema familiar
+        </button>
 
-            <h3>Mis áreas guardadas</h3>
-            <ul id="lista-favoritos"></ul>
+        <button type="button" class="caso-opcion"
+                data-area="penal">
+            Quiero conocer sobre los delitos
+        </button>
+    </div>
 
-            <button type="button" id="cerrar-sesion">
-                Cerrar sesión
-            </button>
-        </div>
+    <div id="resultado-caso" class="resultado-caso">
+        <h3>Tu resultado aparecerá aquí</h3>
+        <p>Selecciona una situación para comenzar.</p>
+    </div>
 
-        <p id="mensaje-cuenta" aria-live="polite"></p>
+    <p class="aviso">
+        Esta herramienta tiene fines educativos y ofrece
+        información general, no asesoría jurídica.
+    </p>
+</section>
 
-    </section>
+<!-- SECCIÓN DE USUARIOS -->
+
+<section id="cuenta" class="contenido">
+    <h2>Mi cuenta</h2>
+    <p>
+        Regístrate o inicia sesión para guardar tus áreas
+        favoritas del Derecho.
+    </p>
+
+    <div id="formulario-cuenta">
+
+        <h3>Crear una cuenta</h3>
+
+        <form id="registro-form">
+            <input type="email" id="registro-email"
+                   placeholder="Correo electrónico" required>
+
+            <input type="password" id="registro-password"
+                   placeholder="Contraseña (mínimo 6 caracteres)"
+                   minlength="6" required>
+
+            <button type="submit">Registrarme</button>
+        </form>
+
+        <h3>Iniciar sesión</h3>
+
+        <form id="login-form">
+            <input type="email" id="login-email"
+                   placeholder="Correo electrónico" required>
+
+            <input type="password" id="login-password"
+                   placeholder="Contraseña" required>
+
+            <button type="submit">Iniciar sesión</button>
+        </form>
+
+    </div>
+
+    <div id="panel-usuario" hidden>
+        <h3>¡Bienvenido!</h3>
+        <p id="usuario-email"></p>
+
+        <h3>Guardar mi área favorita</h3>
+
+        <form id="favorito-form">
+            <select id="area-favorita" required>
+                <option value="">Selecciona un área</option>
+                <option value="Penal">Penal</option>
+                <option value="Civil">Civil</option>
+                <option value="Laboral">Laboral</option>
+            </select>
+
+            <button type="submit">Guardar favorito</button>
+        </form>
+
+        <h3>Mis áreas guardadas</h3>
+        <ul id="lista-favoritos"></ul>
+
+        <button type="button" id="cerrar-sesion">
+            Cerrar sesión
+        </button>
+    </div>
+
+    <p id="mensaje-cuenta" aria-live="polite"></p>
+</section>
 
 </main>
 
 <footer>
-    <p>
-        Fuentes: UNAM y Suprema Corte de Justicia de la Nación.
-    </p>
+    <p>Fuentes: UNAM y Suprema Corte de Justicia de la Nación.</p>
 </footer>
 
 <script src="script.js"></script>
 
 <script type="module">
+
 import { createClient } from
 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
+
+/* CONFIGURACIÓN DE SUPABASE */
 
 const SUPABASE_URL =
 'https://jxfgfqcczxjorcvcuegn.supabase.co';
 
-const SUPABASE_KEY = 'PEGA_AQUI_TU_CLAVE_SB_PUBLISHABLE';
+const SUPABASE_KEY =
+'PEGA_AQUI_TU_CLAVE_COMPLETA';
 
-const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+/* CONEXIÓN */
+
+const supabase = createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+/* ELEMENTOS */
 
 const registroForm = document.getElementById('registro-form');
 const loginForm = document.getElementById('login-form');
@@ -225,56 +229,81 @@ function mostrarMensaje(texto) {
     mensaje.textContent = texto;
 }
 
-// REGISTRO
+/* REGISTRO */
+
 registroForm.addEventListener('submit', async (e) => {
     e.preventDefault();
 
     const email = document.getElementById('registro-email').value;
     const password = document.getElementById('registro-password').value;
 
-    const { error } = await supabase.auth.signUp({
-        email,
-        password
+    mostrarMensaje('Registrando cuenta...');
+
+    const { data, error } = await supabase.auth.signUp({
+        email: email,
+        password: password
     });
 
     if (error) {
-        mostrarMensaje(error.message);
+        mostrarMensaje('Error: ' + error.message);
+        return;
+    }
+
+    registroForm.reset();
+
+    if (data.session) {
+        mostrarMensaje('¡Registro exitoso! Ya puedes guardar favoritos.');
+        await actualizarSesion();
     } else {
-        mostrarMensaje('Registro realizado. Ya puedes iniciar sesión.');
-        registroForm.reset();
+        mostrarMensaje('Cuenta creada. Si se solicita confirmación, revisa tu correo y después inicia sesión.');
     }
 });
 
-// INICIAR SESIÓN
+/* INICIAR SESIÓN */
+
 loginForm.addEventListener('submit', async (e) => {
     e.preventDefault();
 
     const email = document.getElementById('login-email').value;
     const password = document.getElementById('login-password').value;
 
+    mostrarMensaje('Iniciando sesión...');
+
     const { error } = await supabase.auth.signInWithPassword({
-        email,
-        password
+        email: email,
+        password: password
     });
 
     if (error) {
-        mostrarMensaje(error.message);
-    } else {
-        mostrarMensaje('¡Inicio de sesión exitoso!');
-        loginForm.reset();
+        mostrarMensaje('Error: ' + error.message);
+        return;
     }
+
+    loginForm.reset();
+    mostrarMensaje('¡Inicio de sesión exitoso!');
+    await actualizarSesion();
 });
 
-// MOSTRAR SESIÓN
+/* REVISAR SESIÓN */
+
 async function actualizarSesion() {
-    const { data: { session } } = await supabase.auth.getSession();
+
+    const { data, error } = await supabase.auth.getSession();
+
+    if (error) {
+        mostrarMensaje(error.message);
+        return;
+    }
+
+    const session = data.session;
 
     if (session) {
         formularioCuenta.hidden = true;
         panelUsuario.hidden = false;
         usuarioEmail.textContent = session.user.email;
 
-        cargarFavoritos();
+        await cargarFavoritos();
+
     } else {
         formularioCuenta.hidden = false;
         panelUsuario.hidden = true;
@@ -282,20 +311,16 @@ async function actualizarSesion() {
     }
 }
 
-supabase.auth.onAuthStateChange(() => {
-    actualizarSesion();
-});
+/* GUARDAR FAVORITO */
 
-actualizarSesion();
-
-// GUARDAR FAVORITO
 favoritoForm.addEventListener('submit', async (e) => {
     e.preventDefault();
 
-    const { data: { user } } = await supabase.auth.getUser();
+    const { data, error: userError } =
+        await supabase.auth.getUser();
 
-    if (!user) {
-        mostrarMensaje('Inicia sesión primero.');
+    if (userError || !data.user) {
+        mostrarMensaje('Debes iniciar sesión primero.');
         return;
     }
 
@@ -304,24 +329,29 @@ favoritoForm.addEventListener('submit', async (e) => {
     const { error } = await supabase
         .from('favoritos')
         .insert({
-            user_id: user.id,
+            user_id: data.user.id,
             dato: dato
         });
 
     if (error) {
         mostrarMensaje('Error al guardar: ' + error.message);
-    } else {
-        mostrarMensaje('¡Área guardada correctamente!');
-        favoritoForm.reset();
-        cargarFavoritos();
+        return;
     }
+
+    mostrarMensaje('¡Tu área favorita se guardó correctamente!');
+    favoritoForm.reset();
+
+    await cargarFavoritos();
 });
 
-// RECUPERAR FAVORITOS
-async function cargarFavoritos() {
-    const { data: { user } } = await supabase.auth.getUser();
+/* RECUPERAR FAVORITOS */
 
-    if (!user) return;
+async function cargarFavoritos() {
+
+    const { data: userData, error: userError } =
+        await supabase.auth.getUser();
+
+    if (userError || !userData.user) return;
 
     const { data, error } = await supabase
         .from('favoritos')
@@ -329,34 +359,43 @@ async function cargarFavoritos() {
         .order('created_at', { ascending: false });
 
     if (error) {
-        mostrarMensaje('Error al cargar los datos: ' + error.message);
+        mostrarMensaje('Error al recuperar datos: ' + error.message);
         return;
     }
 
     listaFavoritos.innerHTML = '';
+
+    if (data.length === 0) {
+        listaFavoritos.textContent =
+            'Todavía no tienes áreas guardadas.';
+        return;
+    }
 
     data.forEach((favorito) => {
         const elemento = document.createElement('li');
         elemento.textContent = favorito.dato;
         listaFavoritos.appendChild(elemento);
     });
-
-    if (data.length === 0) {
-        listaFavoritos.textContent = 'Todavía no tienes áreas guardadas.';
-    }
 }
 
-// CERRAR SESIÓN
+/* CERRAR SESIÓN */
+
 document.getElementById('cerrar-sesion')
 .addEventListener('click', async () => {
+
     const { error } = await supabase.auth.signOut();
 
     if (error) {
         mostrarMensaje(error.message);
     } else {
         mostrarMensaje('Sesión cerrada correctamente.');
+        await actualizarSesion();
     }
 });
+
+/* INICIAR LA PÁGINA */
+
+actualizarSesion();
 
 </script>
 
