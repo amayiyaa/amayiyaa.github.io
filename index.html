@@ -152,5 +152,15 @@
 
 <script src="script.js"></script>
 
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
+
+const SUPABASE_URL = 'https://jxfgfqcczxjorcvcuegn.supabase.co';
+const SUPABASE_KEY = 'PEGA_AQUI_TU_SB_PUBLISHABLE';
+
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+console.log('¡Supabase conectado!');
+</script>
 </body>
 </html>
