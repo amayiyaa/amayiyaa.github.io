@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 
@@ -12,12 +13,12 @@
 
 <header id="inicio">
     <h1>Derecho</h1>
-
     <nav>
         <a href="#inicio">Inicio</a>
         <a href="#areas">Áreas</a>
         <a href="#impacto">Impacto</a>
         <a href="#orientador">Orientador</a>
+        <a href="#cuenta">Mi cuenta</a>
     </nav>
 </header>
 
@@ -25,7 +26,6 @@
 
     <section class="portada">
         <h2>Justicia y sociedad</h2>
-
         <p>
             Conoce una carrera que defiende los derechos humanos,
             promueve la igualdad y lucha contra la discriminación.
@@ -37,14 +37,11 @@
         <img src="assets/justicia.jpg"
              alt="Imagen relacionada con la justicia">
 
-        <a class="boton" href="#que-es">
-            Explorar carrera
-        </a>
+        <a class="boton" href="#que-es">Explorar carrera</a>
     </section>
 
     <section id="que-es" class="contenido">
         <h2>¿Qué es el derecho?</h2>
-
         <p>
             El derecho es el conjunto de normas, principios y reglas
             de carácter obligatorio que regulan la conducta de las
@@ -58,7 +55,6 @@
         <h2>Áreas de trabajo</h2>
 
         <div class="tarjetas">
-
             <div class="tarjeta">
                 <h3>Penal</h3>
                 <p>Delitos y justicia.</p>
@@ -73,13 +69,11 @@
                 <h3>Laboral</h3>
                 <p>Derechos de trabajadores.</p>
             </div>
-
         </div>
     </section>
 
     <section id="impacto" class="impacto">
         <h2>Impacto social</h2>
-
         <p>
             El impacto social del derecho se resume en garantizar
             el orden y la paz mediante reglas claras, proteger los
@@ -89,10 +83,7 @@
         </p>
     </section>
 
-    <!-- ORIENTADOR INTERACTIVO -->
-
     <section id="orientador" class="contenido orientador">
-
         <h2>Orientador de áreas del Derecho</h2>
 
         <p>
@@ -102,43 +93,99 @@
         </p>
 
         <div class="opciones-casos">
-
-            <button type="button"
-                    class="caso-opcion"
+            <button type="button" class="caso-opcion"
                     data-area="laboral">
                 Tengo un problema en mi trabajo
             </button>
 
-            <button type="button"
-                    class="caso-opcion"
+            <button type="button" class="caso-opcion"
                     data-area="civil">
                 Tengo un problema familiar
             </button>
 
-            <button type="button"
-                    class="caso-opcion"
+            <button type="button" class="caso-opcion"
                     data-area="penal">
                 Quiero conocer sobre los delitos
             </button>
-
         </div>
 
-        <div id="resultado-caso"
-             class="resultado-caso"
+        <div id="resultado-caso" class="resultado-caso"
              aria-live="polite">
-
             <h3>Tu resultado aparecerá aquí</h3>
-
-            <p>
-                Selecciona una situación para comenzar.
-            </p>
-
+            <p>Selecciona una situación para comenzar.</p>
         </div>
 
         <p class="aviso">
             Esta herramienta tiene fines educativos y ofrece
             información general, no asesoría jurídica.
         </p>
+    </section>
+
+    <!-- AUTENTICACIÓN Y DATOS -->
+
+    <section id="cuenta" class="contenido">
+        <h2>Mi cuenta</h2>
+
+        <p>
+            Regístrate o inicia sesión para guardar tus áreas
+            favoritas del Derecho.
+        </p>
+
+        <div id="formulario-cuenta">
+
+            <h3>Crear una cuenta</h3>
+
+            <form id="registro-form">
+                <input type="email" id="registro-email"
+                       placeholder="Correo electrónico" required>
+
+                <input type="password" id="registro-password"
+                       placeholder="Contraseña (mínimo 6 caracteres)"
+                       minlength="6" required>
+
+                <button type="submit">Registrarme</button>
+            </form>
+
+            <h3>Iniciar sesión</h3>
+
+            <form id="login-form">
+                <input type="email" id="login-email"
+                       placeholder="Correo electrónico" required>
+
+                <input type="password" id="login-password"
+                       placeholder="Contraseña" required>
+
+                <button type="submit">Iniciar sesión</button>
+            </form>
+
+        </div>
+
+        <div id="panel-usuario" hidden>
+            <h3>¡Bienvenido!</h3>
+            <p id="usuario-email"></p>
+
+            <h3>Guardar mi área favorita</h3>
+
+            <form id="favorito-form">
+                <select id="area-favorita" required>
+                    <option value="">Selecciona un área</option>
+                    <option value="Penal">Penal</option>
+                    <option value="Civil">Civil</option>
+                    <option value="Laboral">Laboral</option>
+                </select>
+
+                <button type="submit">Guardar favorito</button>
+            </form>
+
+            <h3>Mis áreas guardadas</h3>
+            <ul id="lista-favoritos"></ul>
+
+            <button type="button" id="cerrar-sesion">
+                Cerrar sesión
+            </button>
+        </div>
+
+        <p id="mensaje-cuenta" aria-live="polite"></p>
 
     </section>
 
@@ -153,14 +200,165 @@
 <script src="script.js"></script>
 
 <script type="module">
-import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
+import { createClient } from
+'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
 
-const SUPABASE_URL = 'https://jxfgfqcczxjorcvcuegn.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_G3u6GeD5ckW8Tb0iSeapbQ_8CV4JWqr';
+const SUPABASE_URL =
+'https://jxfgfqcczxjorcvcuegn.supabase.co';
+
+const SUPABASE_KEY = 'PEGA_AQUI_TU_CLAVE_SB_PUBLISHABLE';
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
-console.log('¡Supabase conectado!');
+const registroForm = document.getElementById('registro-form');
+const loginForm = document.getElementById('login-form');
+const favoritoForm = document.getElementById('favorito-form');
+
+const formularioCuenta = document.getElementById('formulario-cuenta');
+const panelUsuario = document.getElementById('panel-usuario');
+
+const mensaje = document.getElementById('mensaje-cuenta');
+const usuarioEmail = document.getElementById('usuario-email');
+const listaFavoritos = document.getElementById('lista-favoritos');
+
+function mostrarMensaje(texto) {
+    mensaje.textContent = texto;
+}
+
+// REGISTRO
+registroForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const email = document.getElementById('registro-email').value;
+    const password = document.getElementById('registro-password').value;
+
+    const { error } = await supabase.auth.signUp({
+        email,
+        password
+    });
+
+    if (error) {
+        mostrarMensaje(error.message);
+    } else {
+        mostrarMensaje('Registro realizado. Ya puedes iniciar sesión.');
+        registroForm.reset();
+    }
+});
+
+// INICIAR SESIÓN
+loginForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const email = document.getElementById('login-email').value;
+    const password = document.getElementById('login-password').value;
+
+    const { error } = await supabase.auth.signInWithPassword({
+        email,
+        password
+    });
+
+    if (error) {
+        mostrarMensaje(error.message);
+    } else {
+        mostrarMensaje('¡Inicio de sesión exitoso!');
+        loginForm.reset();
+    }
+});
+
+// MOSTRAR SESIÓN
+async function actualizarSesion() {
+    const { data: { session } } = await supabase.auth.getSession();
+
+    if (session) {
+        formularioCuenta.hidden = true;
+        panelUsuario.hidden = false;
+        usuarioEmail.textContent = session.user.email;
+
+        cargarFavoritos();
+    } else {
+        formularioCuenta.hidden = false;
+        panelUsuario.hidden = true;
+        listaFavoritos.innerHTML = '';
+    }
+}
+
+supabase.auth.onAuthStateChange(() => {
+    actualizarSesion();
+});
+
+actualizarSesion();
+
+// GUARDAR FAVORITO
+favoritoForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const { data: { user } } = await supabase.auth.getUser();
+
+    if (!user) {
+        mostrarMensaje('Inicia sesión primero.');
+        return;
+    }
+
+    const dato = document.getElementById('area-favorita').value;
+
+    const { error } = await supabase
+        .from('favoritos')
+        .insert({
+            user_id: user.id,
+            dato: dato
+        });
+
+    if (error) {
+        mostrarMensaje('Error al guardar: ' + error.message);
+    } else {
+        mostrarMensaje('¡Área guardada correctamente!');
+        favoritoForm.reset();
+        cargarFavoritos();
+    }
+});
+
+// RECUPERAR FAVORITOS
+async function cargarFavoritos() {
+    const { data: { user } } = await supabase.auth.getUser();
+
+    if (!user) return;
+
+    const { data, error } = await supabase
+        .from('favoritos')
+        .select('id, dato, created_at')
+        .order('created_at', { ascending: false });
+
+    if (error) {
+        mostrarMensaje('Error al cargar los datos: ' + error.message);
+        return;
+    }
+
+    listaFavoritos.innerHTML = '';
+
+    data.forEach((favorito) => {
+        const elemento = document.createElement('li');
+        elemento.textContent = favorito.dato;
+        listaFavoritos.appendChild(elemento);
+    });
+
+    if (data.length === 0) {
+        listaFavoritos.textContent = 'Todavía no tienes áreas guardadas.';
+    }
+}
+
+// CERRAR SESIÓN
+document.getElementById('cerrar-sesion')
+.addEventListener('click', async () => {
+    const { error } = await supabase.auth.signOut();
+
+    if (error) {
+        mostrarMensaje(error.message);
+    } else {
+        mostrarMensaje('Sesión cerrada correctamente.');
+    }
+});
+
 </script>
+
 </body>
 </html>
