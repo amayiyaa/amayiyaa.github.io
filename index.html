@@ -32,10 +32,7 @@
         donde todas las personas tengan las mismas oportunidades
         y sean tratadas con respeto.
     </p>
-
-    <img src="assets/justicia.jpg"
-         alt="Imagen relacionada con la justicia">
-
+    <img src="assets/justicia.jpg" alt="Imagen relacionada con la justicia">
     <a class="boton" href="#que-es">Explorar carrera</a>
 </section>
 
@@ -52,18 +49,15 @@
 
 <section id="areas" class="contenido">
     <h2>Áreas de trabajo</h2>
-
     <div class="tarjetas">
         <div class="tarjeta">
             <h3>Penal</h3>
             <p>Delitos y justicia.</p>
         </div>
-
         <div class="tarjeta">
             <h3>Civil</h3>
             <p>Familia y contratos.</p>
         </div>
-
         <div class="tarjeta">
             <h3>Laboral</h3>
             <p>Derechos de trabajadores.</p>
@@ -91,23 +85,18 @@
     </p>
 
     <div class="opciones-casos">
-        <button type="button" class="caso-opcion"
-                data-area="laboral">
+        <button type="button" class="caso-opcion" data-area="laboral">
             Tengo un problema en mi trabajo
         </button>
-
-        <button type="button" class="caso-opcion"
-                data-area="civil">
+        <button type="button" class="caso-opcion" data-area="civil">
             Tengo un problema familiar
         </button>
-
-        <button type="button" class="caso-opcion"
-                data-area="penal">
+        <button type="button" class="caso-opcion" data-area="penal">
             Quiero conocer sobre los delitos
         </button>
     </div>
 
-    <div id="resultado-caso" class="resultado-caso">
+    <div id="resultado-caso" class="resultado-caso" aria-live="polite">
         <h3>Tu resultado aparecerá aquí</h3>
         <p>Selecciona una situación para comenzar.</p>
     </div>
@@ -118,27 +107,19 @@
     </p>
 </section>
 
-<!-- SECCIÓN DE USUARIOS -->
-
 <section id="cuenta" class="contenido">
     <h2>Mi cuenta</h2>
-    <p>
-        Regístrate o inicia sesión para guardar tus áreas
-        favoritas del Derecho.
-    </p>
+    <p>Regístrate o inicia sesión para guardar tus áreas favoritas.</p>
 
     <div id="formulario-cuenta">
-
         <h3>Crear una cuenta</h3>
 
         <form id="registro-form">
             <input type="email" id="registro-email"
                    placeholder="Correo electrónico" required>
-
             <input type="password" id="registro-password"
                    placeholder="Contraseña (mínimo 6 caracteres)"
                    minlength="6" required>
-
             <button type="submit">Registrarme</button>
         </form>
 
@@ -147,13 +128,10 @@
         <form id="login-form">
             <input type="email" id="login-email"
                    placeholder="Correo electrónico" required>
-
             <input type="password" id="login-password"
                    placeholder="Contraseña" required>
-
             <button type="submit">Iniciar sesión</button>
         </form>
-
     </div>
 
     <div id="panel-usuario" hidden>
@@ -161,7 +139,6 @@
         <p id="usuario-email"></p>
 
         <h3>Guardar mi área favorita</h3>
-
         <form id="favorito-form">
             <select id="area-favorita" required>
                 <option value="">Selecciona un área</option>
@@ -169,16 +146,13 @@
                 <option value="Civil">Civil</option>
                 <option value="Laboral">Laboral</option>
             </select>
-
             <button type="submit">Guardar favorito</button>
         </form>
 
         <h3>Mis áreas guardadas</h3>
         <ul id="lista-favoritos"></ul>
 
-        <button type="button" id="cerrar-sesion">
-            Cerrar sesión
-        </button>
+        <button type="button" id="cerrar-sesion">Cerrar sesión</button>
     </div>
 
     <p id="mensaje-cuenta" aria-live="polite"></p>
@@ -195,24 +169,15 @@
 <script type="module">
 
 import { createClient } from
-'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
-
-/* CONFIGURACIÓN DE SUPABASE */
+'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
 const SUPABASE_URL =
 'https://jxfgfqcczxjorcvcuegn.supabase.co';
 
 const SUPABASE_KEY =
-'PEGA_AQUI_TU_CLAVE_COMPLETA';
+'PEGA_AQUI_TU_CLAVE_PUBLICA_COMPLETA';
 
-/* CONEXIÓN */
-
-const supabase = createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-);
-
-/* ELEMENTOS */
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const registroForm = document.getElementById('registro-form');
 const loginForm = document.getElementById('login-form');
@@ -229,19 +194,18 @@ function mostrarMensaje(texto) {
     mensaje.textContent = texto;
 }
 
-/* REGISTRO */
-
+// REGISTRO
 registroForm.addEventListener('submit', async (e) => {
     e.preventDefault();
 
     const email = document.getElementById('registro-email').value;
     const password = document.getElementById('registro-password').value;
 
-    mostrarMensaje('Registrando cuenta...');
+    mostrarMensaje('Creando cuenta...');
 
     const { data, error } = await supabase.auth.signUp({
-        email: email,
-        password: password
+        email,
+        password
     });
 
     if (error) {
@@ -252,15 +216,14 @@ registroForm.addEventListener('submit', async (e) => {
     registroForm.reset();
 
     if (data.session) {
-        mostrarMensaje('¡Registro exitoso! Ya puedes guardar favoritos.');
+        mostrarMensaje('¡Cuenta creada correctamente!');
         await actualizarSesion();
     } else {
-        mostrarMensaje('Cuenta creada. Si se solicita confirmación, revisa tu correo y después inicia sesión.');
+        mostrarMensaje('Cuenta creada. Ya puedes intentar iniciar sesión.');
     }
 });
 
-/* INICIAR SESIÓN */
-
+// INICIO DE SESIÓN
 loginForm.addEventListener('submit', async (e) => {
     e.preventDefault();
 
@@ -270,8 +233,8 @@ loginForm.addEventListener('submit', async (e) => {
     mostrarMensaje('Iniciando sesión...');
 
     const { error } = await supabase.auth.signInWithPassword({
-        email: email,
-        password: password
+        email,
+        password
     });
 
     if (error) {
@@ -280,14 +243,12 @@ loginForm.addEventListener('submit', async (e) => {
     }
 
     loginForm.reset();
-    mostrarMensaje('¡Inicio de sesión exitoso!');
+    mostrarMensaje('¡Bienvenido!');
     await actualizarSesion();
 });
 
-/* REVISAR SESIÓN */
-
+// ACTUALIZAR SESIÓN
 async function actualizarSesion() {
-
     const { data, error } = await supabase.auth.getSession();
 
     if (error) {
@@ -295,15 +256,11 @@ async function actualizarSesion() {
         return;
     }
 
-    const session = data.session;
-
-    if (session) {
+    if (data.session) {
         formularioCuenta.hidden = true;
         panelUsuario.hidden = false;
-        usuarioEmail.textContent = session.user.email;
-
+        usuarioEmail.textContent = data.session.user.email;
         await cargarFavoritos();
-
     } else {
         formularioCuenta.hidden = false;
         panelUsuario.hidden = true;
@@ -311,16 +268,14 @@ async function actualizarSesion() {
     }
 }
 
-/* GUARDAR FAVORITO */
-
+// GUARDAR FAVORITO
 favoritoForm.addEventListener('submit', async (e) => {
     e.preventDefault();
 
-    const { data, error: userError } =
-        await supabase.auth.getUser();
+    const { data, error: userError } = await supabase.auth.getUser();
 
     if (userError || !data.user) {
-        mostrarMensaje('Debes iniciar sesión primero.');
+        mostrarMensaje('Debes iniciar sesión.');
         return;
     }
 
@@ -338,16 +293,13 @@ favoritoForm.addEventListener('submit', async (e) => {
         return;
     }
 
-    mostrarMensaje('¡Tu área favorita se guardó correctamente!');
+    mostrarMensaje('¡Área guardada correctamente!');
     favoritoForm.reset();
-
     await cargarFavoritos();
 });
 
-/* RECUPERAR FAVORITOS */
-
+// RECUPERAR FAVORITOS
 async function cargarFavoritos() {
-
     const { data: userData, error: userError } =
         await supabase.auth.getUser();
 
@@ -365,24 +317,20 @@ async function cargarFavoritos() {
 
     listaFavoritos.innerHTML = '';
 
-    if (data.length === 0) {
-        listaFavoritos.textContent =
-            'Todavía no tienes áreas guardadas.';
+    if (!data.length) {
+        listaFavoritos.textContent = 'Todavía no tienes áreas guardadas.';
         return;
     }
 
     data.forEach((favorito) => {
-        const elemento = document.createElement('li');
-        elemento.textContent = favorito.dato;
-        listaFavoritos.appendChild(elemento);
+        const li = document.createElement('li');
+        li.textContent = favorito.dato;
+        listaFavoritos.appendChild(li);
     });
 }
 
-/* CERRAR SESIÓN */
-
-document.getElementById('cerrar-sesion')
-.addEventListener('click', async () => {
-
+// CERRAR SESIÓN
+document.getElementById('cerrar-sesion').addEventListener('click', async () => {
     const { error } = await supabase.auth.signOut();
 
     if (error) {
@@ -393,8 +341,7 @@ document.getElementById('cerrar-sesion')
     }
 });
 
-/* INICIAR LA PÁGINA */
-
+// INICIAR
 actualizarSesion();
 
 </script>
