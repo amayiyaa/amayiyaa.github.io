@@ -224,4 +224,8 @@ footer {
     .caso-opcion {
         font-size: 14px;
     }
+
+    nav a.activo {
+    background-color: #fffbdc;
+    color: #805c59;
 }
